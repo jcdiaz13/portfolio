@@ -54,23 +54,6 @@ main { animation-delay: .15s; }
 .nav ul a:hover { color: var(--ink); }
 .nav ul a[aria-current] { color: var(--acento); }
 
-/* botón de menú (solo móvil) */
-.nav__boton {
-  display: none; align-items: center; gap: 10px;
-  min-height: 40px; padding: 0 4px 0 12px; margin-right: -4px;
-  border: 0; background: none; color: var(--soft); font: 13px var(--mono); cursor: pointer;
-}
-.nav__boton:hover { color: var(--ink); }
-.nav__icono { position: relative; width: 18px; height: 10px; }
-.nav__icono::before, .nav__icono::after {
-  content: ''; position: absolute; left: 0; right: 0; height: 1px; background: currentColor;
-  transition: transform .25s, top .25s;
-}
-.nav__icono::before { top: 0; }
-.nav__icono::after { top: 9px; }
-.is-abierto .nav__icono::before { top: 5px; transform: rotate(45deg); }
-.is-abierto .nav__icono::after { top: 5px; transform: rotate(-45deg); }
-
 /* hero */
 .hero { padding: clamp(72px, 14vw, 168px) var(--gutter) clamp(64px, 10vw, 120px); }
 .hero__rol { font: 13px/1.6 var(--mono); color: var(--acento); margin-bottom: 22px; }
@@ -163,17 +146,16 @@ main { padding: 0 max(5vw, 20px); }
   .filas div { grid-template-columns: minmax(0, 130px) minmax(0, 1fr); gap: 4px 20px; }
 }
 
-/* móvil: el nav pasa a menú desplegable */
+/* móvil: sin el nombre, los enlaces ocupan todo el ancho en una sola fila */
 @media (max-width: 760px) {
-  .nav { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
-  .nav__boton { display: inline-flex; }
+  .nav { justify-content: center; padding-top: 8px; padding-bottom: 8px; }
+  .nav__marca { display: none; }
   .nav ul {
-    flex-basis: 100%; flex-direction: column;
-    display: none; padding: 8px 0 6px;
+    flex: 1; justify-content: space-between; gap: 0 8px;
+    overflow-x: auto; scrollbar-width: none;
   }
-  .nav.is-abierto ul { display: flex; animation: entrar .25s ease both; }
-  .nav ul a { display: block; padding: 12px 0; font-size: 17px; color: var(--soft); }
-  .nav ul li + li { border-top: 1px solid var(--line); }
+  .nav ul::-webkit-scrollbar { display: none; }
+  .nav ul a { padding: 10px 0; font-size: clamp(12px, 3.4vw, 14px); }
 
   .bloque { grid-template-columns: minmax(0, 1fr); }
   .filas div { grid-template-columns: minmax(0, 1fr); }
@@ -183,6 +165,8 @@ main { padding: 0 max(5vw, 20px); }
 /* móviles pequeños (320–380px) */
 @media (max-width: 380px) {
   body { font-size: 15.5px; }
+  .nav { padding-left: 12px; padding-right: 12px; }
+  .nav ul { gap: 0 4px; }
   .hero h1 { font-size: 36px; }
   .hero__foto { width: 80px; height: 80px; }
   .enlaces { gap: 8px 20px; }

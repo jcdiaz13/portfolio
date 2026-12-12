@@ -1,47 +1,14 @@
-import { useEffect, useState } from 'react'
 import { perfil, enlaces } from '../data/portfolio.js'
 
 export default function Header({ secciones, activa }) {
-  const [abierto, setAbierto] = useState(false)
-
-  // Cierra el menú con Escape o si la pantalla pasa a escritorio
-  useEffect(() => {
-    if (!abierto) return
-    const tecla = (e) => e.key === 'Escape' && setAbierto(false)
-    const mq = window.matchMedia('(min-width: 761px)')
-    const cambio = (e) => e.matches && setAbierto(false)
-    window.addEventListener('keydown', tecla)
-    mq.addEventListener('change', cambio)
-    return () => {
-      window.removeEventListener('keydown', tecla)
-      mq.removeEventListener('change', cambio)
-    }
-  }, [abierto])
-
   return (
     <>
-      <nav className={`nav${abierto ? ' is-abierto' : ''}`} aria-label="Secciones">
-        <a href="#top" className="nav__marca" onClick={() => setAbierto(false)}>{perfil.nombreCorto}</a>
-        <button
-          type="button"
-          className="nav__boton"
-          aria-expanded={abierto}
-          aria-controls="nav-menu"
-          onClick={() => setAbierto((a) => !a)}
-        >
-          {abierto ? 'Cerrar' : 'Menú'}
-          <span className="nav__icono" aria-hidden="true" />
-        </button>
-        <ul id="nav-menu">
+      <nav className="nav" aria-label="Secciones">
+        <a href="#top" className="nav__marca">{perfil.nombreCorto}</a>
+        <ul>
           {secciones.map((s) => (
             <li key={s.id}>
-              <a
-                href={`#${s.id}`}
-                aria-current={activa === s.id ? 'true' : undefined}
-                onClick={() => setAbierto(false)}
-              >
-                {s.label}
-              </a>
+              <a href={`#${s.id}`} aria-current={activa === s.id ? 'true' : undefined}>{s.label}</a>
             </li>
           ))}
         </ul>
