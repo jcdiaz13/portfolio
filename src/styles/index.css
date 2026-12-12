@@ -1,0 +1,150 @@
+/*
+  VOICE: sereno y seguro; deja que el contenido hable.
+  IDEA: una ficha de autor oscura, como la contraportada de un libro bien editado.
+  PICTURE: la historia de Purgatio como una línea de tiempo fina que termina en "online".
+  COLOUR/TYPE: tu negro cálido #161513 y tu degradado naranja → morado, solo en detalles · Geist + Geist Mono.
+  LAYOUT: columna centrada, etiqueta a la izquierda y contenido a la derecha, mucho aire.
+*/
+:root {
+  color-scheme: dark;
+  --bg: #161513;
+  --raise: #1d1c1a;
+  --ink: #ededed;
+  --soft: #b4b4b8;
+  --muted: #7c7c82;
+  --line: #2a2826;
+  --acento: #e8902a;
+  --morado: #b45cff;
+  --grad: linear-gradient(90deg, #df8908, #b415ff);
+  --acento-suave: rgba(223, 137, 8, .16);
+  --max: 980px;
+  --gutter: max(max(5vw, 20px), (100% - var(--max)) / 2);
+  --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--soft); font: 400 16.5px/1.7 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+p + p { margin-top: 0.8em; }
+a { color: var(--ink); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--acento); }
+:focus-visible { outline: 1px solid var(--acento); outline-offset: 4px; border-radius: 2px; }
+::selection { background: rgba(180, 21, 255, .35); }
+.meta { font: 13px/1.6 var(--mono); color: var(--muted); }
+
+/* aparición suave al cargar (la única animación) */
+.hero, main, .pie { animation: entrar .8s cubic-bezier(.2, .7, .2, 1) both; }
+main { animation-delay: .15s; }
+@keyframes entrar { from { opacity: 0; transform: translateY(8px); } }
+
+/* navegación */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px;
+  padding: 16px var(--gutter);
+  background: rgba(22, 21, 19, .84); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+}
+.nav__marca { font-weight: 500; color: var(--ink); }
+.nav ul { display: flex; flex-wrap: wrap; gap: 0 24px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { display: inline-block; padding: 6px 0; font-size: 14px; color: var(--muted); }
+.nav ul a:hover { color: var(--ink); }
+.nav ul a[aria-current] { color: var(--acento); }
+
+/* hero */
+.hero { padding: clamp(72px, 14vw, 168px) var(--gutter) clamp(64px, 10vw, 120px); }
+.hero__rol { font: 13px/1.6 var(--mono); color: var(--acento); margin-bottom: 22px; }
+.hero h1 { font-size: clamp(40px, 7vw, 78px); font-weight: 500; line-height: 1.02; letter-spacing: -0.045em; color: var(--ink); max-width: 12ch; text-wrap: balance; }
+.hero__intro { margin-top: 32px; font-size: clamp(18px, 2vw, 21px); line-height: 1.6; color: var(--soft); max-width: 40ch; font-weight: 300; }
+.hero__busco { display: flex; align-items: center; gap: 10px; margin-top: 22px; color: var(--ink); font-size: 15px; }
+.punto { width: 7px; height: 7px; border-radius: 50%; background: var(--grad); flex: none; }
+.hero__foto { display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; padding: 2px; background: var(--grad); margin-bottom: 28px; }
+.enlaces { display: flex; flex-wrap: wrap; gap: 8px 28px; list-style: none; margin: 40px 0 0; padding: 0; }
+.enlaces a { display: inline-block; padding: 6px 0; font-size: 15px; border-bottom: 1px solid var(--line); transition: color .2s, border-color .2s; }
+.enlaces a:hover { border-image: var(--grad) 1; }
+.contacto__mail button:hover { background: var(--acento-suave); }
+
+/* filas */
+main { padding: 0 max(5vw, 20px); }
+.bloque {
+  display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 14px 56px;
+  max-width: var(--max); margin: 0 auto; padding: clamp(44px, 6vw, 72px) 0;
+  border-top: 1px solid var(--line);
+}
+.bloque__label { display: flex; align-items: center; gap: 10px; align-self: start; font: 13px/1.6 var(--mono); font-weight: 400; color: var(--acento); padding-top: 3px; }
+.bloque__label { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; width: fit-content; }
+.bloque__label::before { content: ''; width: 14px; height: 1px; background: var(--grad); flex: none; }
+.bloque__body { max-width: 620px; }
+
+.lista { list-style: none; margin: 0 0 16px; padding: 0; }
+.lista li { position: relative; padding-left: 20px; color: var(--ink); }
+.lista li + li { margin-top: 6px; }
+.lista li::before { content: ''; position: absolute; left: 0; top: .82em; width: 8px; height: 1px; background: var(--acento); }
+
+/* Purgatio */
+.destacado h3 { font-size: clamp(30px, 4.4vw, 44px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; color: var(--ink); }
+.destacado__sub { margin-top: 10px; font-size: 18px; font-weight: 300; }
+.linea { list-style: none; margin: 36px 0 28px; padding: 0; }
+.linea li { position: relative; padding: 0 0 26px 28px; }
+.linea li::before { content: ''; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--muted); background: var(--bg); }
+.linea li::after { content: ''; position: absolute; left: 3.5px; top: 22px; bottom: 2px; width: 1px; background: linear-gradient(var(--line), var(--acento-suave)); }
+.linea li:last-child { padding-bottom: 0; }
+.linea li:last-child::after { display: none; }
+.linea li.is-hoy::before { background: var(--grad); border-color: transparent; box-shadow: 0 0 0 4px var(--acento-suave); }
+.linea__cuando { display: block; font: 13px/1.6 var(--mono); color: var(--muted); }
+.linea li.is-hoy .linea__cuando { color: var(--acento); }
+.linea p { color: var(--soft); margin-top: 2px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 14px; }
+.acciones a { display: inline-block; padding: 4px 0; font-size: 15px; font-weight: 500; }
+.acciones a span, .enlaces a span { color: var(--acento); }
+
+/* proyectos */
+.proyectos { list-style: none; margin: 0; padding: 0; }
+.proyectos li + li { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
+.proyectos__cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px; }
+.proyectos h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.015em; color: var(--ink); }
+.proyectos .meta { margin-top: 10px; }
+
+/* habilidades y formación */
+.filas { margin: 0; }
+.filas div { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 4px 28px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.filas div:first-child { padding-top: 0; }
+.filas dt { color: var(--ink); font-weight: 500; }
+.proyectos h3::after, .destacado h3::after { content: '.'; color: var(--morado); }
+.filas dt.meta { font-weight: 400; padding-top: 3px; }
+.filas dd { margin: 0; }
+.filas__sub { display: block; font-size: 14px; color: var(--muted); }
+#formacion .filas dd { color: var(--ink); }
+
+/* contacto */
+.contacto__texto { max-width: 46ch; }
+.contacto__mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
+.contacto__mail a { font-size: clamp(22px, 3.4vw, 32px); font-weight: 400; letter-spacing: -0.03em; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.contacto__mail a:hover { border-image: var(--grad) 1; }
+.contacto__mail button {
+  min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--raise); color: var(--soft); font: 13px var(--mono); cursor: pointer; transition: color .2s, border-color .2s;
+}
+.contacto__mail button:hover { color: var(--ink); border-color: var(--muted); }
+
+/* pie */
+.pie {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  padding: 32px var(--gutter) 44px;
+  font: 13px/1.6 var(--mono); color: var(--muted);
+}
+.pie a { color: var(--muted); }
+.pie a:hover { color: var(--ink); }
+.pie::before { content: ''; flex-basis: 100%; height: 1px; background: var(--line); margin-bottom: 24px; }
+
+@media (max-width: 720px) {
+  .bloque { grid-template-columns: minmax(0, 1fr); }
+  .filas div { grid-template-columns: minmax(0, 1fr); }
+  .nav__marca { display: none; }
+  .nav ul { gap: 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
