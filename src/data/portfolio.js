@@ -12,7 +12,7 @@ export const perfil = {
   intro:
     'Estudio Desarrollo de Aplicaciones Multiplataforma. Antes hice un bootcamp de desarrollo web, donde montamos un videojuego entre varios compañeros. El dominio caducó y el juego desapareció, así que lo he sacado del purgatorio.',
   ubicacion: 'Barcelona',
-  buscando: 'Busco mi primer trabajo como desarrollador o unas prácticas.',
+  buscando: 'Busco trabajo como desarrollador.',
 }
 
 export const enlaces = {
@@ -30,7 +30,7 @@ export const ahora = {
   items: [
     'Cursando el CFGS de DAM.',
     'Terminando de pulir Purgatio, que vuelve a estar online en Firebase Hosting.',
-    'Buscando empresa para prácticas o un primer puesto junior.',
+    'Buscando trabajo como desarrollador.',
     // CAMBIAR: añade algo tuyo fuera del código, p. ej. 'Leyendo…', 'Jugando a…', 'Entrenando para…'
   ],
 }

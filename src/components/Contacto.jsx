@@ -16,7 +16,7 @@ export default function Contacto() {
   return (
     <Bloque id="contacto" titulo="Contacto">
       <p className="contacto__texto">
-        ¿Prácticas, un puesto junior o una pregunta sobre algo de lo que hay aquí? Escríbeme, contesto rápido.
+        ¿Tienes una oferta de trabajo o una pregunta sobre algo de lo que hay aquí? Escríbeme, contesto rápido.
       </p>
       <div className="contacto__mail">
         <a href={`mailto:${enlaces.email}`}>{enlaces.email}</a>
